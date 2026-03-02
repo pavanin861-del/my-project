@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Forever Bestie 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+color:white;
+text-align:center;
+overflow-x:hidden;
+transition:1s;
+}
+
+section{padding:60px 20px;}
+
+h1{
+font-family:'Pacifico',cursive;
+font-size:3em;
+margin-top:40px;
+}
+
+/* CONFETTI */
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(720deg);}
+}
+
+/* CAROUSEL */
+.carousel{
+position:relative;
+width:80%;
+max-width:600px;
+margin:auto;
+overflow:hidden;
+border-radius:20px;
+}
+.slides{
+display:flex;
+transition:transform 1s ease-in-out;
+}
+.slides img{
+width:100%;
+flex-shrink:0;
+}
+
+/* LOVE LETTER */
+#letter{
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:1.6;
+white-space:pre-wrap;
+}
+
+/* MAP */
+#map{
+width:100%;
+height:300px;
+background:#fff;
+border-radius:20px;
+margin-top:20px;
+position:relative;
+overflow:hidden;
+color:black;
+}
+.dot{
+width:15px;height:15px;
+background:red;
+border-radius:50%;
+position:absolute;
+}
+.line{
+height:3px;
+background:blue;
+position:absolute;
+}
+
+/* PASSWORD PAGE */
+#finalPage{
+display:none;
+padding:60px;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+margin-top:10px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+</style>
+</head>
+<body>
+
+<h1>Happy 20th Birthday My Forever Person 💖</h1>
+
+<!-- CONFETTI -->
+<script>
+setInterval(()=>{
+let conf=document.createElement("div");
+conf.className="confetti";
+conf.style.left=Math.random()*100+"vw";
+conf.style.background=`hsl(${Math.random()*360},100%,50%)`;
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),5000);
+},100);
+</script>
+
+<!-- SPOTIFY -->
+<section>
+<h2>🎵 Our Song</h2>
+<iframe style="border-radius:12px" 
+src="C:\Users\HP\Music/nuvvunte-chaley_d28xbQ6C.mp3" 
+width="25%" height="25" 
+frameBorder="0" 
+click here
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+</section>
+
+<!-- PHOTO CAROUSEL -->
+<section>
+<h2>📷 Our Memories</h2>
+<div class="carousel">
+<div class="slides" id="slides">
+<img src="">
+<img src="https://picsum.photos/600?2">
+<img src="https://picsum.photos/600?3">
+</div>
+</div>
+</section>
+
+<script>
+let index=0;
+setInterval(()=>{
+index++;
+if(index>2) index=0;
+document.getElementById("slides").style.transform=
+`translateX(-${index*100}%)`;
+},3000);
+</script>
+
+<!-- AUTO TYPING LOVE LETTER -->
+<section>
+<h2>💌 A Letter From My Heart</h2>
+<div id="letter"></div>
+</section>
+
+<script>
+let text=`Happy 20th Birthday my beautiful best friend...
+
+Distance tested us,
+but it never defeated us.
+
+You are my safe place,
+my chaos partner,
+my soul sister.
+
+One day,
+this distance will disappear
+and we will hug
+like we never let go. 💖`;
+
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+type();
+</script>
+
+<!-- MAP ANIMATION -->
+<section>
+<h2>🌍 Distance Between Us</h2>
+<div id="map">
+<div class="dot" id="dot1" style="top:50%; left:20%;"></div>
+<div class="dot" id="dot2" style="top:50%; left:80%;"></div>
+<div class="line" id="line" style="top:55%; left:20%; width:60%;"></div>
+</div>
+</section>
+
+<script>
+setTimeout(()=>{
+document.getElementById("dot2").style.transition="2s";
+document.getElementById("dot2").style.left="50%";
+document.getElementById("line").style.width="30%";
+},2000);
+</script>
+
+<!-- PASSWORD PROTECTED SURPRISE -->
+<section>
+<h2>🎁 Final Surprise</h2>
+<p>Enter the secret password:</p>
+<input type="password" id="pass">
+<br>
+<button onclick="checkPass()">Unlock</button>
+</section>
+
+<div id="finalPage">
+<h2>💖 YOU UNLOCKED IT 💖</h2>
+<p>No matter the miles,
+no matter the years,
+you will always be
+my forever best friend.
+
+Happy 20th Birthday Queen 👑✨</p>
+</div>
+
+<script>
+function checkPass(){
+let password="forever20";   // CHANGE THIS
+if(document.getElementById("pass").value===password){
+document.getElementById("finalPage").style.display="block";
+}
+else{
+alert("Wrong password 😜");
+}
+}
+</script>
+
+</body>
+</html>
